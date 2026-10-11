@@ -271,6 +271,61 @@ iface enp1s0 inet manual
     - see `.config/nvim` (copied from .var/app/io.neovim.nvim/config/nvim/init.lua)
 * git cleanup: `admin`
 
+## 2026-05-09
+* Docker
+    - Install from apt: https://docs.docker.com/engine/install/debian/
+    - Rootless mode: https://docs.docker.com/engine/security/rootless/
+
+## 2026-05-19
+* linux containers: https://github.com/deevus/pixels
+    - requires incus, requires trixie
+* test install mise with apt
+    - https://mise.jdx.dev/installing-mise.html
+    - https://mise.jdx.dev/dev-tools/backends/conda.html
+    - test: `mise use conda:r-data.table`
+    - activate: https://mise.jdx.dev/cli/activate.html
+
+rootless Notes: 
+```
+systemctl --user (start|stop|restart) docker.service`
+[INFO] To run docker.service on system startup, run: `sudo loginctl enable-linger xian`
+k
+export DOCKER_HOST=unix:///run/user/1000/docker.sock
+https://docs.docker.com/engine/install/debian/
+Some applications may require the following environment variable too:
+export DOCKER_HOST=unix:///run/user/1000/docker.sock
+```
+
+## 2026-05-25
+* add my.ssh.start/stop to carya .zshrc (update port)
+    - Add cloud authorized_key to carya
+* backup pixel7 to ~/personal/pixel7
+* move ~/personal/gopro to ~/archive.raid/media
+
+## 2026-06-18
+* Lots of package installs in base mamba env
+* Claude config
+    -  Update: ~/.claude/settings.json
+    - ref: https://code.claude.com/docs/en/env-vars
+* RTK:
+    - `cargo install --git https://github.com/rtk-ai/rtk`
+    - `rtk init -g `
+    - `rtk gain`
+
+## 2026-07-13
+* sudo apt update && sudo apt upgrade
+
+## 2026-07-15
+* Install gcloud, init for gunning.research@gmail.com
+    - https://docs.cloud.google.com/sdk/docs/install-sdk#deb
+
+## 2026-07-20
+* Install node, nvm, OpenSpec, 
+    - node: https://nodejs.org/en/download#debian-and-ubuntu-based-linux-distributions
+    - openspec: https://github.com/Fission-AI/OpenSpec/blob/main/docs/installation.md
+    - opencode: https://opencode.ai/download
+    - vimcode: https://github.com/oribarilan/vimcode
+
 *******************
 # TODO #
 *******************

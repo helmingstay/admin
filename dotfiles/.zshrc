@@ -19,6 +19,7 @@ compinit
 #
 #
 export PGDATABASE=covid
+export PGHOST=/var/run/postgresql
 ## one ssh-agent shared across shells 
 ## https://unix.stackexchange.com/questions/90853/how-can-i-run-ssh-add-automatically-without-a-password-prompt
 if [ ! -S ~/.ssh/ssh_auth_sock ]; then
@@ -34,6 +35,18 @@ export PATH=$PATH:$HOME/.local/share/bob/nvim-bin
 ## flatpak bins
 #export PATH=$PATH:~/.local/share/flatpak/exports/bin
 # shell/cli related
+
+
+alias claude.home="CLAUDE_CONFIG_DIR=~/.claude.home claude"
+## start ssh tunnel to cloud with control socket
+## Remote vs local: https://iximiuz.com/en/posts/ssh-tunnels/
+## Control socket: https://unix.stackexchange.com/questions/83806/how-to-kill-ssh-session-that-was-started-with-the-f-option-run-in-background
+##
+alias my.ssh.start="ssh -f -N -M -S ~/.ssh/.socket.cloud -R 0.0.0.0:55022:localhost:22 cloud & echo 'Check .ssh/.socket.cloud'"
+## close tunnel
+alias my.ssh.stop="ssh -S ~/.ssh/.socket.cloud -O exit cloud"
+
+# 
 alias ipy='ipython --TerminalInteractiveShell.editing_mode=vi'
 alias disp='export DISPLAY=:0.0'
 alias ls='ls -hF --color=tty'                 # classify files in colour
@@ -71,7 +84,7 @@ promptinit
 autoload -U colors && colors
 ##
 #PS1="%{$fg[blue]%}%l %T %n@%m:%{$reset_color%}%{$fg[green]%}%~$%{$reset_color%}" # history.24Htime-user@host:workingdir$
-PROMPT='%F{magenta}%D{%m.%d}%f %F{cyan}%T% %m:%f% %F{blue}%~$' 
+PROMPT='%F{magenta}%D{%m.%d}%f %F{cyan}%T % %m:%f% %F{blue}%~$%f'
 
 
 #########################################
@@ -95,3 +108,21 @@ else
 fi
 unset __mamba_setup
 # <<< mamba initialize <<<
+
+eval "$(mise activate zsh)"
+export PATH="$HOME/.local/bin:$PATH"
+### set alias to use signal-cli more easily [ set at 2026-07-08/16:25:02 ] 
+
+    # alias for login a new device showing qrcode [ EXPECTS that qrencode is already installed ] 
+alias signal-cli-login='signal-cli link -n "Linux Terminal for signal-cli" | tee >(xargs -L 1 qrencode -t utf8)' # Generates qrcode for device login. Generated QRCODE should be scanned from mobile SIGNAL app. 
+
+    # alias for showing login device details
+alias signal-cli-status='signal-cli listAccounts && signal-cli listDevices' # Shows status of logged in device and shows the mobile no which is used for signal-cli login && Shows device names which are associated with device login
+
+## uga vpn
+## disabled 2026-09
+#alias my.vpn="sudo openconnect --no-dtls --authgroup='01 Default' -u cg79628 remote.uga.edu"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
