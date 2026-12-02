@@ -1,2 +1,94 @@
-// zellij inside the container (admin branch "carya-incus"). Everything else is zellij's default.
+// zellij inside the container (admin branch "carya-incus"), set up like carya's tmux:
+// sessions start "locked" (every key goes to the program), Ctrl a is the prefix, and the
+// status bar (zjstatus, layouts/tmux.kdl) sits at the bottom. After the prefix, zellij shows
+// that mode's keys in a corner of the screen.
 default_shell "zsh"
+default_layout "tmux"
+default_mode "locked"
+// Mouse selections go to the X primary selection (middle-click paste), not the clipboard.
+// zellij sends them to the terminal (Ghostty) with OSC 52, through SSH and incus exec.
+copy_clipboard "primary"
+
+keybinds clear-defaults=true {
+    locked {
+        bind "Ctrl a" { SwitchToMode "Tmux"; }
+        // Without the prefix, as in carya's tmux.conf (bind -n): next / previous tab.
+        bind "Ctrl j" { GoToNextTab; }
+        bind "Ctrl k" { GoToPreviousTab; }
+        // Scrollback and prompts without the prefix; bare PageUp/PageDown stay with the program.
+        bind "Ctrl PageUp" { PageScrollUp; }
+        bind "Ctrl PageDown" { PageScrollDown; }
+        bind "Ctrl Up" { ScrollToPreviousPrompt; }
+        bind "Ctrl Down" { ScrollToNextPrompt; }
+    }
+    tmux {
+        bind "Esc" "Ctrl c" { SwitchToMode "Locked"; }
+        // Ctrl a twice sends a literal Ctrl a (tmux's send-prefix).
+        bind "Ctrl a" { Write 1; SwitchToMode "Locked"; }
+        // Panes (carya: - and |; zellij's tmux defaults " and % too)
+        bind "-" "\"" { NewPane "Down"; SwitchToMode "Locked"; }
+        bind "|" "%" { NewPane "Right"; SwitchToMode "Locked"; }
+        bind "h" "Left" { MoveFocus "Left"; SwitchToMode "Locked"; }
+        bind "j" "Down" { MoveFocus "Down"; SwitchToMode "Locked"; }
+        bind "k" "Up" { MoveFocus "Up"; SwitchToMode "Locked"; }
+        bind "l" "Right" { MoveFocus "Right"; SwitchToMode "Locked"; }
+        bind "o" { FocusNextPane; SwitchToMode "Locked"; }
+        bind "z" { ToggleFocusFullscreen; SwitchToMode "Locked"; }
+        bind "x" { CloseFocus; SwitchToMode "Locked"; }
+        bind "Space" { NextSwapLayout; SwitchToMode "Locked"; }
+        // Tabs (tmux windows)
+        bind "c" { NewTab; SwitchToMode "Locked"; }
+        bind "n" { GoToNextTab; SwitchToMode "Locked"; }
+        bind "p" { GoToPreviousTab; SwitchToMode "Locked"; }
+        bind "," { SwitchToMode "RenameTab"; TabNameInput 0; }
+        // Scrollback (carya: a = copy mode)
+        bind "a" "[" { SwitchToMode "Scroll"; }
+        // Sessions: list, switch, create (carya: s); detach
+        bind "s" {
+            LaunchOrFocusPlugin "session-manager" {
+                floating true
+                move_to_focused_tab true
+            };
+            SwitchToMode "Locked"
+        }
+        bind "d" { Detach; }
+        // Hide / show the status bar
+        bind "?" { ToggleBars; SwitchToMode "Locked"; }
+    }
+    scroll {
+        bind "Esc" "q" "Ctrl c" { ScrollToBottom; SwitchToMode "Locked"; }
+        bind "j" "Down" { ScrollDown; }
+        bind "k" "Up" { ScrollUp; }
+        bind "Ctrl f" "PageDown" { PageScrollDown; }
+        bind "Ctrl b" "PageUp" { PageScrollUp; }
+        bind "d" { HalfPageScrollDown; }
+        bind "u" { HalfPageScrollUp; }
+        bind "[" { ScrollToPreviousPrompt; }
+        bind "]" { ScrollToNextPrompt; }
+        bind "/" "s" { SwitchToMode "EnterSearch"; SearchInput 0; }
+        // Open the scrollback in $EDITOR (vim), to search or copy with vim keys.
+        bind "e" { EditScrollback; SwitchToMode "Locked"; }
+        bind "m" { SelectCommandAtScrollPosition; }
+        bind "c" { CopyLastCommandOutput; SwitchToMode "Locked"; }
+    }
+    entersearch {
+        bind "Esc" "Ctrl c" { SwitchToMode "Scroll"; }
+        bind "Enter" { SwitchToMode "Search"; }
+    }
+    search {
+        bind "Esc" "q" "Ctrl c" { ScrollToBottom; SwitchToMode "Locked"; }
+        bind "n" { Search "down"; }
+        bind "p" "N" { Search "up"; }
+        bind "j" "Down" { ScrollDown; }
+        bind "k" "Up" { ScrollUp; }
+        bind "Ctrl f" "PageDown" { PageScrollDown; }
+        bind "Ctrl b" "PageUp" { PageScrollUp; }
+        bind "c" { SearchToggleOption "CaseSensitivity"; }
+        bind "w" { SearchToggleOption "Wrap"; }
+        bind "o" { SearchToggleOption "WholeWord"; }
+    }
+    renametab {
+        bind "Enter" { SwitchToMode "Locked"; }
+        bind "Esc" "Ctrl c" { UndoRenameTab; SwitchToMode "Locked"; }
+    }
+}

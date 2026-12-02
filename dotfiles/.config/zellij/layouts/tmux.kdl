@@ -1,0 +1,40 @@
+// tmux-like layout: panes, and one status bar at the bottom (zjstatus), coloured like carya's
+// tmux (colour25 background, colour18 text): session and tabs on the left; mode while not
+// locked; load, free memory and time on the right. zjstatus is installed by the container
+// setup (step 50g) at ~/.local/share/zellij/plugins/zjstatus.wasm.
+layout {
+    default_tab_template {
+        children
+        pane size=1 borderless=true {
+            plugin location="file:~/.local/share/zellij/plugins/zjstatus.wasm" {
+                format_left   "#[bg=#005faf,fg=#000087,bold] == {session} == #[bg=#005faf,fg=#000087]{tabs}{mode}"
+                format_right  "#[bg=#005faf,fg=#000087]{command_load} | {command_mem} | {datetime} "
+                format_space  "#[bg=#005faf]"
+
+                tab_normal    "#[bg=#005faf,fg=#000087] {index}:{name} "
+                tab_active    "#[bg=#005faf,fg=#ffffff,bold] {index}:{name}* "
+
+                mode_locked   ""
+                mode_tmux     "#[bg=#ffaf00,fg=#000000,bold] PREFIX "
+                mode_scroll   "#[bg=#ffaf00,fg=#000000,bold] SCROLL "
+                mode_enter_search "#[bg=#ffaf00,fg=#000000,bold] SEARCH "
+                mode_search   "#[bg=#ffaf00,fg=#000000,bold] SEARCH "
+                mode_rename_tab "#[bg=#ffaf00,fg=#000000,bold] RENAME "
+
+                command_load_command    "/home/xian/admin/bin/display.load.sh"
+                command_load_format     "{stdout}"
+                command_load_interval   "5"
+                command_load_rendermode "static"
+
+                command_mem_command     "/home/xian/admin/bin/display.mem.sh"
+                command_mem_format      "{stdout}"
+                command_mem_interval    "5"
+                command_mem_rendermode  "static"
+
+                datetime          "{format}"
+                datetime_format   "%m.%d %H:%M"
+                datetime_timezone "America/New_York"
+            }
+        }
+    }
+}

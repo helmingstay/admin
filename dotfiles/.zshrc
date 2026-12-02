@@ -33,8 +33,21 @@ alias zj='zellij attach --create main'
 autoload -U colors && colors
 PROMPT='%F{28}[in]%f %F{magenta}%D{%m.%d}%f %F{cyan}%T %m:%f%F{blue}%~$%f '
 
+autoload -Uz add-zsh-hook
+
 # Terminal title: in:<dir>
-precmd() { print -Pn '\e]0;in:%~\a' }
+_title_precmd() { print -Pn '\e]0;in:%~\a' }
+add-zsh-hook precmd _title_precmd
+
+# --- Prompt marks (OSC 133) ---
+# Tell the terminal (and zellij) where each prompt, command and its output start, so it can
+# jump between prompts (zellij: Ctrl Up / Ctrl Down) and select a command's output.
+# A = prompt start, B = end of prompt (input starts), C = command output starts, D = command done.
+_osc133_precmd() { print -n '\e]133;D\a\e]133;A\a' }
+_osc133_preexec() { print -n '\e]133;C\a' }
+add-zsh-hook precmd _osc133_precmd
+add-zsh-hook preexec _osc133_preexec
+PROMPT="${PROMPT}%{"$'\e]133;B\a'"%}"
 
 # --- Steady cursor (Paseo's terminal and many others blink by default) ---
 # DECSCUSR: 2 = steady block (vi command mode), 6 = steady bar (insert mode).

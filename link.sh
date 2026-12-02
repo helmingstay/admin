@@ -19,3 +19,4 @@ link .zshrc
 link .inputrc
 link .vimrc
 link .config/zellij/config.kdl
+link .config/zellij/layouts/tmux.kdl
