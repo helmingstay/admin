@@ -1,0 +1,2 @@
+// zellij inside the container (admin branch "carya-incus"). Everything else is zellij's default.
+default_shell "zsh"
