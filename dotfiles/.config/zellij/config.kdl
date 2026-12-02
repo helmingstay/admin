@@ -8,6 +8,13 @@ default_mode "locked"
 // Mouse selections go to the X primary selection (middle-click paste), not the clipboard.
 // zellij sends them to the terminal (Ghostty) with OSC 52, through SSH and incus exec.
 copy_clipboard "primary"
+// Theme and frames, chosen in zellij's settings screen.
+theme "flexoki-dark"
+ui {
+    pane_frames {
+        rounded_corners true
+    }
+}
 
 keybinds clear-defaults=true {
     locked {
