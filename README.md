@@ -1,6 +1,6 @@
 # admin, branch `carya-incus`
 
-Dotfiles for inside the container (Incus container `paseo` on host `carya`): a minimal set, kept apart from the
+Dotfiles for inside the container (Incus container `dev` on host `carya`): a minimal set, kept apart from the
 host branches because the container has none of carya's host tools (mamba, mise, nvm, cargo,
 tmux, vim plugins). Started from scratch (orphan branch), 2026-12-01.
 

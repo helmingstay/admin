@@ -1,7 +1,7 @@
-# Interactive zsh inside the container (Incus container `paseo` on carya; admin branch "carya-incus"):
-# the portable part of carya's
-# .zshrc. The environment (PATH, CLAUDE_CONFIG_DIR, PASEO_CONTAINER) comes from ~/.zshenv, which
-# the container setup writes; this file only shapes interactive shells.
+# Interactive zsh inside the container (Incus container `dev` on carya; admin branch
+# "carya-incus"): the portable part of carya's .zshrc. The environment (PATH,
+# CLAUDE_CONFIG_DIR, DEV_CONTAINER) comes from ~/.zshenv, which the container setup writes;
+# this file only shapes interactive shells.
 
 HISTFILE=~/.histfile
 HISTSIZE=40000
