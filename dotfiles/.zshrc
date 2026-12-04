@@ -37,7 +37,19 @@ export PATH=$PATH:$HOME/.local/share/bob/nvim-bin
 # shell/cli related
 
 
-alias claude.home="CLAUDE_CONFIG_DIR=~/.claude.home claude"
+# the alias the function below replaced, still set in a shell that re-reads this file
+unalias claude.home 2>/dev/null
+# claude.home: the second login, never started in ~ itself: its config
+# folder is ~/.claude.home, so in ~ it would also read ~/.claude/settings.json
+# as the home folder's project settings and record a stale copy of every
+# plugin (~/.claude/README.md, "Separate in each folder")
+function claude.home {
+    if [[ $PWD == $HOME ]]; then
+        print -u2 "claude.home: not from ~; cd into a project first"
+        return 1
+    fi
+    CLAUDE_CONFIG_DIR=~/.claude.home command claude "$@"
+}
 ## start ssh tunnel to cloud with control socket
 ## Remote vs local: https://iximiuz.com/en/posts/ssh-tunnels/
 ## Control socket: https://unix.stackexchange.com/questions/83806/how-to-kill-ssh-session-that-was-started-with-the-f-option-run-in-background
